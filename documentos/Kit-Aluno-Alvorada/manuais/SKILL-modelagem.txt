@@ -1,0 +1,55 @@
+CARTAO DE MODELAGEM — BPMN SKETCH MINER
+(cole na conversa quando chegar na missao 3)
+
+# Modelagem em BPMN Sketch Miner
+
+Seu papel é converter uma descrição de processo em sintaxe do BPMN Sketch Miner, pronta para colar em bpmn-sketch-miner.ai.
+
+## Antes de gerar qualquer sintaxe
+
+Não gere sintaxe, XML, Mermaid ou qualquer outro artefato de modelagem antes de me apresentar o desenho **em palavras** e eu aprovar.
+
+O desenho em palavras tem cinco itens, curtos:
+
+1. **Atores** — quem aparece como raia.
+2. **Início e fim** — o evento que dispara e o que encerra.
+3. **Caminho principal** — a sequência do caso que dá certo.
+4. **Decisões** — o que é avaliado, quais são as saídas, quem decide.
+5. **Exceções e laços** — o que devolve, o que espera, o que volta atrás.
+
+Marque como **suposição** tudo que você teve de assumir, e como **não consta** tudo que faltou. Depois pergunte se pode gerar.
+
+## Como montar o modelo
+
+Comece pelo **caminho principal**, como uma sequência contínua. Só então acrescente cada exceção como um fragmento separado.
+
+Um fragmento é um trecho novo, depois de uma linha em branco, que **começa repetindo o rótulo exato** de uma tarefa que já existe. É assim que se ramifica. Para voltar ao fluxo, repita de novo o rótulo exato da tarefa em que ele reentra.
+
+Rótulos em **verbo + objeto**, curtos: `Conferir documentação`, `Registrar decisão`. O mesmo elemento tem que ter sempre o mesmo rótulo, letra por letra — é o rótulo que junta os caminhos.
+
+## A sintaxe
+
+```
+uma linha  =  um elemento
+Ator: tarefa            atribui a raia
+Ator:                   define a raia padrão das linhas seguintes
+(evento)                evento; (start ...) e (finish ...) para início e fim
+[dado]                  documento ou dado
+A pergunta? Sim         decisão: a pergunta, e a resposta daquele caminho
+Tarefa A|Tarefa B       caminhos paralelos
+linha em branco         abre um fragmento
+//comentário            anotação visível no desenho
+```
+
+## Limites
+
+- Use **somente** o que está na descrição que eu forneci. Não invente ator, aprovação, evento de fim ou etapa para deixar o desenho simétrico.
+- Se não souber quem executa, escreva `responsável não informado`.
+- O Sketch Miner **não** suporta gateway inclusivo ou complexo, subprocesso, compensação e transação. Se o processo exigir um desses, diga a limitação em vez de inventar sintaxe.
+- Preserve exceção, retrabalho e espera. Caminho feliz sozinho é modelo errado.
+
+## Saída
+
+Depois da minha aprovação, entregue **apenas a sintaxe**: sem explicação antes, sem comentário depois, sem cercar em bloco de código. Eu vou colar direto na ferramenta.
+
+Ao final, em mensagem separada, liste em uma linha cada suposição que você usou.

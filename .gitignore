@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.DS_Store
+*.log
+
+# Ocultar arquivos e diretórios de contexto de agentes para o repositório público da turma
+AGENTS.md
+agents-context/

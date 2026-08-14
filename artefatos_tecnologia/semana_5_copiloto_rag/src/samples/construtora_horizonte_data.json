@@ -1,0 +1,45 @@
+{
+  "propostaId": "PROP-9021",
+  "dataAbertura": "2026-06-29T09:00:00Z",
+  "dataCancelamento": "2026-07-10T18:02:41Z",
+  "slaConsumidoDiasUteis": 9,
+  "etapaCancelamento": "CADASTRAL_REVIEW",
+  "empresa": {
+    "cnpj": "12345678000190",
+    "razaoSocial": "CONSTRUTORA HORIZONTE LTDA",
+    "tempoRelacionamentoAnos": 12,
+    "ratingAtual": "AA",
+    "scoreInterno": 847,
+    "probabilidadeInadimplenciaPD": "0.2% a 0.5%",
+    "setor": "Construção Civil",
+    "watchListStatus": true
+  },
+  "gerenteConta": {
+    "nome": "Fábio Correia",
+    "codigo": "BT-0998",
+    "agencia": "Santo André — Middle Market SP"
+  },
+  "operacao": {
+    "modalidade": "CCB — Capital de Giro",
+    "valorSolicitado": 2480000.00,
+    "prazoMeses": 24,
+    "taxaAnual": 19.8,
+    "spreadLiquidoAnual": 8.3
+  },
+  "demonstrativoContabil2025": {
+    "ativoCirculante": 45000000.00,
+    "passivoCirculante": 24320000.00,
+    "receitaBruta": 85000000.00,
+    "ebitda": 18190000.00,
+    "dividaLiquida": 22191800.00,
+    "patrimonioLiquido": 52000000.00
+  },
+  "notasExplicativas": [
+    {
+      "numero": 14,
+      "titulo": "Contingências Cíveis e Trabalhistas",
+      "texto": "A empresa figura no polo passivo de ação cível no valor de R$ 150.000,00. Os assessores jurídicos avaliam o risco de perda como possível, não havendo necessidade de provisão contábil no exercício encerrado."
+    }
+  ],
+  "justificativaPerdaCRM": "Cliente optou por fintech de crédito. Aprovação realizada em 24h via Open Finance. Nossa esteira ainda estava em D+9 solicitando atualização cadastral. O CFO informou que a taxa deles era 0,15% superior à nossa, mas a velocidade de liberação foi o fator decisório para cobrir fluxo de caixa imediato de obra. — Fábio Correia, Gerente de Relacionamento PJ (BT-0998)."
+}
