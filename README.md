@@ -18,9 +18,10 @@ Aqui a equipe encontrará o material organizado para estudo e acompanhamento das
 
 ## 🔰 Guia Rápido para Iniciantes (Não-Técnicos)
 
+* **[🧭 Como Navegar no Repositório e no GitHub](./00_comece_por_aqui/00_para_nao_tecnicos/00_COMO_NAVEGAR_NO_GITHUB.md)** — Como localizar arquivos, buscar termos e baixar planilhas.
 * **[🛠️ Guia de Contribuição sem Usar o Terminal](./00_comece_por_aqui/00_para_nao_tecnicos/01_GUIA_DE_CONTRIBUICAO_SEM_TERMINAL.md)** — Como editar textos, criar branches e enviar arquivos pelo site.
 * **[📋 Resumo Executivo do Problema do Banco Tradição em 3 min](./00_comece_por_aqui/01_RESUMO_EXECUTIVO_DO_CASE.md)** — Entenda o Incidente 9021, gargalos e solução.
-* **[MAPA DAS TRILHAS](./00_comece_por_aqui/02_MAPA_DAS_TRILHAS.md)** — Atalhos e guia por área de atuação.
+* **[🗺️ Mapa das Trilhas de Conhecimento](./00_comece_por_aqui/02_MAPA_DAS_TRILHAS.md)** — Atalhos e guia por área de atuação.
 
 ---
 
