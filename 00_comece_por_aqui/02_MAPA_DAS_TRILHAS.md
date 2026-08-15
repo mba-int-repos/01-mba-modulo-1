@@ -33,6 +33,7 @@
 * **O que você vai encontrar:**
   * Arquitetura de Sistema C4 e Diagrama de Sequência.
   * Especificação dos Contratos MCP (Model Context Protocol) e Schemas Zod.
+  * Topologia de Squad Agêntico e protocolo de comunicação inter-agentes.
   * Código-fonte em TypeScript 100% comentado em português para rodar o protótipo localmente.
 
 ---
