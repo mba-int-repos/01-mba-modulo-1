@@ -75,8 +75,8 @@ Para estruturar uma esteira com governança transparente e auditável (em estrit
 | :--- | :--- | :--- | :--- |
 | **Cliente / CFO Corporativo** | Externo (Tomador de Crédito) | Inicia a solicitação de crédito, informa dados cadastrais básicos, efetua upload de demonstrativos contábeis e assina a CCB formal. | **Soberano na Decisão Comercial:** Aceita ou rejeita as taxas simuladas e as condições de garantia exigidas. |
 | **Gerente de Relacionamento PJ** | Comercial / Front-Office | Atua no primeiro contato com a empresa, orienta sobre produtos disponíveis (CCB, FGI, Antecipação) e realiza a defesa comercial da operação. | **Influência Consultiva:** Recomenda ajustes comerciais de spread sem poder de aprovação de risco. |
-| **Analista de Crédito Júnior** | Operações / *Human-in-the-Loop* | Executa a conferência assistida dos dados contábeis extraídos por IA (threshold $\ge 80\%$) e valida inconsistências documentais pontuais. | **Operacional / Homologação:** Autoriza o avanço da proposta para a fase de bureaus; não aprova crédito. |
-| **Analista de Crédito Pleno / Sênior** | Risco / Middle-Office | Analisa o parecer consolidado gerado pela IA, avalia cenários macroeconômicos e valida o rating preliminar da empresa. | **Poder de Aprovação Descentralizada:** Aprova operações elegíveis na alçada de Comitê Nível 1 ($\le \text{R\$\ } 500\text{k}$). |
+| **Analista de Crédito Júnior** | Operações / *Human-in-the-Loop* | Executa a conferência assistida dos dados contábeis extraídos por IA (threshold ≥ 80%) e valida inconsistências documentais pontuais. | **Operacional / Homologação:** Autoriza o avanço da proposta para a fase de bureaus; não aprova crédito. |
+| **Analista de Crédito Pleno / Sênior** | Risco / Middle-Office | Analisa o parecer consolidado gerado pela IA, avalia cenários macroeconômicos e valida o rating preliminar da empresa. | **Poder de Aprovação Descentralizada:** Aprova operações elegíveis na alçada de Comitê Nível 1 (≤ R$ 500.000,00). |
 | **Gerente de Crédito / Risco** | Gestão de Middle-Office | Homologa pareceres de risco do Analista Sênior e supervisiona a distribuição de limites setoriais da carteira. | **Poder de Anuência Obrigatória:** Co-assina aprovações descentralizadas com o Analista Sênior. |
 | **Membro do Comitê Nível 2** | C-Level (Diretoria Executiva / CRO) | Delibera colegiadamente sobre operações de elevado valor financeiro ou de setores econômicos com risco agravado. | **Alçada Decisória Máxima:** Vota aprovação, condicionamento de garantias reais ou recusa terminativa da operação. |
 
@@ -86,8 +86,8 @@ Para estruturar uma esteira com governança transparente e auditável (em estrit
 | Agente / Componente | Motor Tecnológico | Responsabilidades Operacionais | Nível de Autonomia & Transbordo Humano |
 | :--- | :--- | :--- | :--- |
 | **Agente de Triagem & Compliance** | n8n / API Gateway Interno | Consulta bases cadastrais internas, checa listas restritivas de PLD-FT (Lavagem de Dinheiro), PEP e suspeitas de fraude a custo R$ 0,00. | **Autonomia Determinística:** Bloqueia automaticamente propostas com restrição impeditiva grave; libera fluxo limpo. |
-| **Agente Extrator Multimodal (OCR)** | Google Gemini Flash / Schema Zod | Realiza a leitura e estruturação de balanços patrimoniais, DREs e notas explicativas em JSON contábil padronizado. | **Autonomia Supervisionada:** Se completude $< 80\%$, solicita reenvio ao cliente; se $\ge 80\%$, aciona o Analista Júnior. |
-| **Agente de Consultas em Cascata** | MCP (*Model Context Protocol*) | Orquestra a execução sequencial por custo (*Receita $\rightarrow$ Boa Vista $\rightarrow$ Serasa $\rightarrow$ SCR Bacen*) com regra de parada imediata. | **Autonomia Condicional (*Fail-Fast*):** Interrompe o processo ao detectar protestos ou dívidas vencidas; aciona bureaus pagos sob demanda. |
+| **Agente Extrator Multimodal (OCR)** | Google Gemini Flash / Schema Zod | Realiza a leitura e estruturação de balanços patrimoniais, DREs e notas explicativas em JSON contábil padronizado. | **Autonomia Supervisionada:** Se completude < 80%, solicita reenvio ao cliente; se ≥ 80%, aciona o Analista Júnior. |
+| **Agente de Consultas em Cascata** | MCP (*Model Context Protocol*) | Orquestra a execução sequencial por custo (Receita → Boa Vista → Serasa → SCR Bacen) com regra de parada imediata. | **Autonomia Condicional (*Fail-Fast*):** Interrompe o processo ao detectar protestos ou dívidas vencidas; aciona bureaus pagos sob demanda. |
 | **Agente de Normas & RAG Bacen 4.966** | Vector DB / Google ADK | Cruza os dados contábeis com os manuais internos do banco e a Resolução CMN 4.966 para emissão de pré-parecer de perda esperada. | **Autonomia Analítica:** Emite recomendação técnica de rating e alçada; submete decisão final ao colegiado humano. |
 
 ---
@@ -95,10 +95,10 @@ Para estruturar uma esteira com governança transparente e auditável (em estrit
 ### 2.3. Discussão Analítica das Interações Cruzadas (Quem Interfere com Quem)
 A dinâmica entre humanos e agentes opera sob o princípio de **Supervisão Graduada e Eliminação de Tempos Mortos**:
 
-1. **Cliente $\longleftrightarrow$ Agente de Triagem:** O cliente envia a demanda via canal conversacional seguro. O Agente de Triagem valida restrições internas em milissegundos e devolve a simulação de taxa. Se aceita, a proposta é protocolada sem intervenção humana comercial.
-2. **Cliente $\longleftrightarrow$ Agente Extrator $\longleftrightarrow$ Analista Júnior:** O cliente submete o PDF do balanço. O Agente Extrator processa os 140 campos. Caso a qualidade da digitalização seja insuficiente ($< 80\%$), o agente notifica o cliente diretamente. Quando a extração atinge $\ge 80\%$, os dados são consolidados e submetidos ao **Analista Júnior**, que realiza uma conferência assistida de apenas 3 minutos em vez de 4 horas de digitação manual.
-3. **Analista Júnior $\longleftrightarrow$ Agente de Consultas em Cascata:** Ao homologar a base contábil, o Analista Júnior dispara a esteira de bureaus automatizada. O agente executa a cascata financeira por custo e compila o relatório de idoneidade.
-4. **Agente de RAG $\longleftrightarrow$ Analista Sênior / Comitê Nível 2:** O Agente de RAG calcula os índices de liquidez, alavancagem e EBITDA, verifica as travas automáticas (*Kill-Switches*) e redige o pré-parecer. Para propostas do setor de **Construção Civil** ou valores $> \text{R\$\ } 500\text{k}$, o sistema encaminha o dossiê para a fila do **Comitê Nível 2**, notificando os diretores por Card Interativo no celular para deliberação em tempo hábil.
+1. **Cliente ⟷ Agente de Triagem:** O cliente envia a demanda via canal conversacional seguro. O Agente de Triagem valida restrições internas em milissegundos e devolve a simulação de taxa. Se aceita, a proposta é protocolada sem intervenção humana comercial.
+2. **Cliente ⟷ Agente Extrator ⟷ Analista Júnior:** O cliente submete o PDF do balanço. O Agente Extrator processa os 140 campos. Caso a qualidade da digitalização seja insuficiente (< 80%), o agente notifica o cliente diretamente. Quando a extração atinge ≥ 80%, os dados são consolidados e submetidos ao **Analista Júnior**, que realiza uma conferência assistida de apenas 3 minutos em vez de 4 horas de digitação manual.
+3. **Analista Júnior ⟷ Agente de Consultas em Cascata:** Ao homologar a base contábil, o Analista Júnior dispara a esteira de bureaus automatizada. O agente executa a cascata financeira por custo e compila o relatório de idoneidade.
+4. **Agente de RAG ⟷ Analista Sênior / Comitê Nível 2:** O Agente de RAG calcula os índices de liquidez, alavancagem e EBITDA, verifica as travas automáticas (*Kill-Switches*) e redige o pré-parecer. Para propostas do setor de **Construção Civil** ou valores > R$ 500.000,00, o sistema encaminha o dossiê para a fila do **Comitê Nível 2**, notificando os diretores por Card Interativo no celular para deliberação em tempo hábil.
 
 ---
 
@@ -109,7 +109,7 @@ A dinâmica entre humanos e agentes opera sob o princípio de **Supervisão Grad
 | :---: | :--- | :--- | :--- | :--- |
 | **R-01** | Regulatória | **Cálculo Mandatório de Perda Esperada:** Toda proposta deve apurar a probabilidade de inadimplência (PD) e perda dado o default (LGD). | **Resolução CMN / Bacen nº 4.966/2021** | A consulta ao **SCR Banco Central é pré-condição obrigatória** para apurar o endividamento sistêmico do tomador. |
 | **R-02** | Governança | **Alçada Setorial da Construção Civil:** 100% das propostas do setor de construção civil devem ser deliberadas pelo Comitê Nível 2. | **Diretriz de Risco Setorial DG-2026/04** | Vedada a aprovação descentralizada para construção civil, independentemente do valor da operação. |
-| **R-03** | Governança | **Alçada para Fintechs e Meios de Pagamento:** Operações superiores a R$ 500.000,00 são de competência exclusiva do Comitê Nível 2. | **Diretriz de Risco de Crédito Corporativo** | Operações $\le \text{R\$\ } 500.000,00$ podem ser aprovadas por Analista Sênior com anuência da Gerência de Crédito. |
+| **R-03** | Governança | **Alçada para Fintechs e Meios de Pagamento:** Operações superiores a R$ 500.000,00 são de competência exclusiva do Comitê Nível 2. | **Diretriz de Risco de Crédito Corporativo** | Operações ≤ R$ 500.000,00 podem ser aprovadas por Analista Sênior com anuência da Gerência de Crédito. |
 | **R-04** | Privacidade | **Conformidade de Dados Pessoais de Sócios:** Coleta e tratamento de dados cadastrais dos sócios (QSA) via canal criptografado. | **Lei Geral de Proteção de Dados (LGPD - Lei 13.709/2018)** | Emprego de canal com criptografia ponta a ponta nativa (E2EE) e consentimento explícito registrado em log. |
 | **R-05** | Sigilo | **Preservação de Sigilo Bancário:** Isolamento de demonstrativos contábeis e vedação de compartilhamento com terceiros. | **Lei Complementar nº 105/2001** | Dados de balanço indexados localmente em bases dedicadas sem treinamento público de modelos de linguagem. |
 
@@ -162,8 +162,8 @@ O processo To-Be de concessão de crédito estrutura-se em **quatro quadrantes f
 * **Gatilho de Entrada:** Aceite formal da proposta comercial e envio dos arquivos em PDF pelo tomador.
 * **Processamento & Atores Envolvidos:**
   1. O *Agente Extrator Multimodal (Gemini Flash)* processa os documentos, identificando tabelas, notas e metadados.
-  2. O sistema avalia o índice de completude e qualidade: caso o índice seja $< 80\%$, emite notificação imediata solicitando novo envio em melhor resolução.
-  3. Propostas com índice $\ge 80\%$ são disponibilizadas para o *Analista de Crédito Júnior (Human-in-the-Loop)*, que revisa e homologa os dados estruturados em tela assistida (tempo médio de 3 minutos).
+  2. O sistema avalia o índice de completude e qualidade: caso o índice seja < 80%, emite notificação imediata solicitando novo envio em melhor resolução.
+  3. Propostas com índice ≥ 80% são disponibilizadas para o *Analista de Crédito Júnior (Human-in-the-Loop)*, que revisa e homologa os dados estruturados em tela assistida (tempo médio de 3 minutos).
 * **Produto / Saída Gerada:** Dossiê Contábil Padronizado em JSON com consistência matemática e contábil validada (0% de erro de transcrição).
 
 ---
@@ -187,7 +187,7 @@ O processo To-Be de concessão de crédito estrutura-se em **quatro quadrantes f
   1. O *Agente de Normas & RAG* avalia os indicadores (Liquidez Corrente, Margem EBITDA, Alavancagem Dívida Líquida/EBITDA) e aplica a matriz de alçadas setoriais.
   2. **Roteamento de Alçada:**
      * **Construção Civil:** Encaminhamento compulsório ao *Comitê Nível 2* (Diretoria Executiva).
-     * **Fintechs / Empresas de Pagamento:** Operações $> \text{R\$\ } 500.000,00$ encaminhadas ao *Comitê Nível 2*; operações $\le \text{R\$\ } 500.000,00$ encaminhadas para aprovação de *Analista Sênior + Gerência de Crédito*.
+     * **Fintechs / Empresas de Pagamento:** Operações > R$ 500.000,00 encaminhadas ao *Comitê Nível 2*; operações ≤ R$ 500.000,00 encaminhadas para aprovação de *Analista Sênior + Gerência de Crédito*.
      * **Demais Setores (Indústria, Comércio, Serviços):** Deliberação descentralizada por *Analista Sênior + Gerência de Crédito*.
   3. Após aprovação humana da alçada competente, o sistema gera o contrato de Cédula de Crédito Bancário (CCB) e submete para assinatura digital do cliente via link seguro.
   4. Uma vez assinado, a `API 4 (Formalização)` grava a proposta no Core Banking legado (IBM z14) para desembolso financeiro.
@@ -291,9 +291,9 @@ Para comprovar a viabilidade e o retorno estratégico do redesenho da esteira de
 | **SLA Ponta a Ponta de Concessão** | 15 dias úteis (D+15) | 24 horas (D+1) | **-93,3%** | Elimina a perda de clientes *Prime* para instituições concorrentes ágeis. |
 | **Tempo de Extração e Digitação Contábil** | 4h 15min por proposta | 15 segundos (com validação HITL de 3 min) | **-98,8%** | Libera 87% da capacidade produtiva da equipe de análise de crédito. |
 | **Taxa de Erro por Digitação (*Fat-finger*)** | 3,5% dos campos preenchidos | 0,0% (Validação determinística Zod) | **-100,0%** | Extingue o retrabalho operacional de 20% causado por dados incorretos. |
-| **Tempo de Espera em Fila Cadastral** | 5,7 dias úteis | $< 1$ hora | **-99,1%** | Automatização de certidões e checagens via APIs integradas. |
+| **Tempo de Espera em Fila Cadastral** | 5,7 dias úteis | < 1 hora | **-99,1%** | Automatização de certidões e checagens via APIs integradas. |
 | **Custo de Bureaus em Operações Recusadas** | R$ 26,50 (consultas paralelas totais) | R$ 0,00 a R$ 8,00 (parada precoce) | **Até -70,0%** | Economia superior a R$ 60.000,00 anuais em tarifas desnecessárias de bureau. |
-| **Taxa de Abandono de Propostas (Churn)** | 18% da carteira de entrada | $\le 2\%$ da carteira | **-88,9%** | Recuperação de mais de R$ 10 milhões em margem financeira anual na carteira. |
+| **Taxa de Abandono de Propostas (Churn)** | 18% da carteira de entrada | ≤ 2% da carteira | **-88,9%** | Recuperação de mais de R$ 10 milhões em margem financeira anual na carteira. |
 | **Rastreabilidade e Governança Regulatória** | Dossiês manuais dispersos | Trilha auditável com RAG e logs estruturados | **100% Auditável** | Plena conformidade com a Resolução CMN/Bacen 4.966 e auditorias independentes. |
 
 ---

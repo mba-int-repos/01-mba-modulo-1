@@ -12,8 +12,8 @@
 O subprocesso de **OCR e Leitura de Documentos** resolve o principal gargalo histórico diagnosticado no Banco Tradição: a digitação manual de mais de 140 campos contábeis no Excel com erro de digitação (*fat-finger*) de 3,5% e 4h15m de esforço por proposta.
 
 ### 🛡️ Princípios de Governança Aplicados:
-1. **Regra de Completude Mínima de 80%:** O agente de IA analisa a qualidade e completude da extração. Se o índice for $< 80\%$ (devido a digitalizações cortadas, ilegíveis ou páginas faltantes), o sistema notifica o cliente imediatamente para novo upload, evitando tempo perdido do analista.
-2. **Abordagem *Human-in-the-Loop*:** Propostas com completude $\ge 80\%$ são enviadas para a interface do **Analista Júnior**, que realiza a conferência assistida e correção pontual antes da persistência definitiva.
+1. **Regra de Completude Mínima de 80%:** O agente de IA analisa a qualidade e completude da extração. Se o índice for < 80% (devido a digitalizações cortadas, ilegíveis ou páginas faltantes), o sistema notifica o cliente imediatamente para novo upload, evitando tempo perdido do analista.
+2. **Abordagem *Human-in-the-Loop*:** Propostas com completude ≥ 80% são enviadas para a interface do **Analista Júnior**, que realiza a conferência assistida e correção pontual antes da persistência definitiva.
 
 ---
 
@@ -48,7 +48,7 @@ flowchart TD
 
 | Métrica | Processo Legado (As-Is) | Processo com IA + OCR (To-Be) | Ganho de Eficiência |
 | :--- | :---: | :---: | :---: |
-| **Tempo de Extração Cadastral** | 4 horas e 15 minutos | $\le 15$ segundos | **99,8% de redução de tempo** |
+| **Tempo de Extração Cadastral** | 4 horas e 15 minutos | ≤ 15 segundos | **99,8% de redução de tempo** |
 | **Taxa de Erro (*Fat-finger*)** | 3,5% dos campos digitados | 0,0% (Validação Zod / Schema) | **Eliminação de retrabalho** |
 | **Intervenção Humana** | 100% manual (Digitação) | Apenas supervisão e validação | **Foco em inteligência de crédito** |
 | **Tratamento de Ilegibilidade** | D+3 após análise humana | Notificação em segundos ao cliente | **Feedback em tempo real** |

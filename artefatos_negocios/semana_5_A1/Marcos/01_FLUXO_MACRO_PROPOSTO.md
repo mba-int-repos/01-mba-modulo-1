@@ -59,8 +59,8 @@ O fluxo introduz uma matriz de alçadas inteligente para equilibrar controle de 
 | Grupo / Setor Econômico | Faixa de Valor | Alçada de Aprovação | Justificativa de Risco / Governança |
 | :--- | :--- | :---: | :--- |
 | 🏗️ **Construção Civil** | Qualquer Valor | **Comitê Nível 2** | Setor com ciclos longos de recebimento, exposição a contingências trabalhistas e volatilidade de garantias imobiliárias. |
-| 💳 **Fintechs e Meios de Pagamento** | $> \text{R\$\ } 500.000,00$ | **Comitê Nível 2** | Alta liquidez e escalabilidade, porém sensível a risco sistêmico de liquidação e fraude. |
-| 💳 **Fintechs e Meios de Pagamento** | $\le \text{R\$\ } 500.000,00$ | **Analista + Gerência** | Baixa exposição individual, permitindo aprovação descentralizada e ágil. |
+| 💳 **Fintechs e Meios de Pagamento** | > R$ 500.000,00 | **Comitê Nível 2** | Alta liquidez e escalabilidade, porém sensível a risco sistêmico de liquidação e fraude. |
+| 💳 **Fintechs e Meios de Pagamento** | ≤ R$ 500.000,00 | **Analista + Gerência** | Baixa exposição individual, permitindo aprovação descentralizada e ágil. |
 | 🏭 **Demais Setores (Indústria, Varejo, Serviços)** | Limites Padrão de Tabela | **Analista + Gerência** | Fluxo operacional padrão do Comitê Nível 1 com base nas métricas de rating interno. |
 
 ---
@@ -68,7 +68,7 @@ O fluxo introduz uma matriz de alçadas inteligente para equilibrar controle de 
 ## 📦 3. Subprocessos Integrados ([+])
 
 1. **Subprocesso Negociação:** Validação cadastral prévia em bases internas (PLD-FT), simulação e aceite da proposta comercial.
-2. **Subprocesso OCR:** Captura de balanços e DREs, validação de completude $\ge 80\%$ e revisão assistida pelo Analista Júnior.
+2. **Subprocesso OCR:** Captura de balanços e DREs, validação de completude ≥ 80% e revisão assistida pelo Analista Júnior.
 3. **Subprocesso Consultas Externas:** Verificação sequencial por custo crescente (Receita Federal ➔ Boa Vista ➔ Serasa ➔ SCR Bacen).
 4. **Subprocesso Comitê Nível 2:** Análise colegiada deliberativa com dossiê automatizado.
 5. **Subprocesso Aprovação Analista e Gerência:** Alçada simplificada com parecer assistido por IA.

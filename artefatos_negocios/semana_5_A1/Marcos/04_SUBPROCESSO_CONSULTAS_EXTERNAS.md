@@ -57,7 +57,7 @@ flowchart TD
 | :---: | :--- | :---: | :--- | :---: |
 | **1ª Etapa** | **Receita Federal** | **R$ 0,00** | CNPJ Inapto / CPF Irregular / QSA PEP | **Economiza R$ 26,50 (100% dos bureaus pagos)** |
 | **2ª Etapa** | **Boa Vista SCPC** | **R$ 3,20** | Cheques sem fundo / Protestos iniciais | **Economiza R$ 23,30 (88% do custo total)** |
-| **3ª Etapa** | **Serasa Experian** | **R$ 4,80** | Score $< 600$ / Ações Judiciais / Falências | **Economiza R$ 18,50 (70% do custo total)** |
+| **3ª Etapa** | **Serasa Experian** | **R$ 4,80** | Score < 600 / Ações Judiciais / Falências | **Economiza R$ 18,50 (70% do custo total)** |
 | **4ª Etapa** | **SCR Banco Central** | **R$ 18,50** | Dívidas vencidas > 90 dias / Prejuízo | — (Custo acumulado: R$ 26,50) |
 
 > **Racional de Negócio:** Em uma carteira de 1.000 propostas mensais com taxa histórica de rejeição de 25% nas fases cadastrais preliminares, a estratégia em cascata economiza mais de **R$ 60.000,00 ao ano** apenas em tarifas de bureaus externos.
