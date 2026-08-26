@@ -1,0 +1,33 @@
+{
+  "propostaId": "PROP-9021",
+  "empresa": {
+    "cnpj": "12.345.678/0001-90",
+    "razaoSocial": "CONSTRUTORA HORIZONTE LTDA",
+    "setor": "Construção Civil",
+    "tempoRelacionamentoAnos": 12,
+    "ratingAtual": "AA",
+    "scoreInterno": 847,
+    "watchListStatus": true
+  },
+  "operacao": {
+    "modalidade": "CCB — Capital de Giro",
+    "valorSolicitado": 2480000.00,
+    "prazoMeses": 24,
+    "taxaAnual": 19.80
+  },
+  "demonstrativoContabil": {
+    "ativoCirculante": 45000000.00,
+    "passivoCirculante": 24320000.00,
+    "receitaBruta": 85000000.00,
+    "ebitda": 18190000.00,
+    "dividaLiquida": 22191800.00,
+    "patrimonioLiquido": 52000000.00
+  },
+  "notasExplicativas": [
+    {
+      "numero": 14,
+      "titulo": "Contingências Cíveis e Trabalhistas",
+      "texto": "A empresa figura no polo passivo de ação cível no valor de R$ 150.000,00. Os assessores jurídicos avaliam o risco de perda como possível, não havendo necessidade de provisão contábil no exercício encerrado."
+    }
+  ]
+}
