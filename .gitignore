@@ -7,3 +7,13 @@ dist/
 # Ocultar arquivos e diretórios de contexto de agentes para o repositório público da turma
 AGENTS.md
 agents-context/
+
+# Proteção de Dados e Privacidade (LGPD / Sigilo de Execução & Workflows)
+**/historico_execucao/
+historico_execucao/
+**/workflows_n8n/
+workflows_n8n/
+*.token
+*.key
+auth_info_baileys/
+media/

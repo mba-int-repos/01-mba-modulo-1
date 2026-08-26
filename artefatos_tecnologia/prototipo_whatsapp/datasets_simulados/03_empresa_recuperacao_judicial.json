@@ -1,0 +1,33 @@
+{
+  "propostaId": "PROP-9088",
+  "empresa": {
+    "cnpj": "45.678.901/0001-22",
+    "razaoSocial": "COMÉRCIO E DISTRIBUIÇÃO DELTA LTDA",
+    "setor": "Comércio Varejista",
+    "tempoRelacionamentoAnos": 3,
+    "ratingAtual": "B",
+    "scoreInterno": 460,
+    "watchListStatus": true
+  },
+  "operacao": {
+    "modalidade": "CCB — Capital de Giro",
+    "valorSolicitado": 950000.00,
+    "prazoMeses": 12,
+    "taxaAnual": 24.50
+  },
+  "demonstrativoContabil": {
+    "ativoCirculante": 12000000.00,
+    "passivoCirculante": 14500000.00,
+    "receitaBruta": 35000000.00,
+    "ebitda": 2100000.00,
+    "dividaLiquida": 11500000.00,
+    "patrimonioLiquido": 4200000.00
+  },
+  "notasExplicativas": [
+    {
+      "numero": 08,
+      "titulo": "Reestruturação e Continuidade Operacional",
+      "texto": "Em maio de 2026, a controladora ajuizou pedido de Recuperação Judicial em caráter cautelar perante a 2ª Vara de Falências da Capital, aguardando homologação do plano."
+    }
+  ]
+}

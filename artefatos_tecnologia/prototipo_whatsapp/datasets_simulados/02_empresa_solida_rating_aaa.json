@@ -1,0 +1,33 @@
+{
+  "propostaId": "PROP-9045",
+  "empresa": {
+    "cnpj": "98.765.432/0001-10",
+    "razaoSocial": "LOGÍSTICA INTEGRADA NACIONAL S.A.",
+    "setor": "Transporte e Logística",
+    "tempoRelacionamentoAnos": 15,
+    "ratingAtual": "AAA",
+    "scoreInterno": 930,
+    "watchListStatus": false
+  },
+  "operacao": {
+    "modalidade": "Financiamento de Frotas / Bens",
+    "valorSolicitado": 1800000.00,
+    "prazoMeses": 36,
+    "taxaAnual": 17.50
+  },
+  "demonstrativoContabil": {
+    "ativoCirculante": 62000000.00,
+    "passivoCirculante": 28000000.00,
+    "receitaBruta": 140000000.00,
+    "ebitda": 38000000.00,
+    "dividaLiquida": 19000000.00,
+    "patrimonioLiquido": 85000000.00
+  },
+  "notasExplicativas": [
+    {
+      "numero": 04,
+      "titulo": "Auditoria Independente",
+      "texto": "Os auditores emitiram parecer sem quaisquer ressalvas ou ênfases sobre a continuidade operacional da companhia."
+    }
+  ]
+}
